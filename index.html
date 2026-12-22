@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clean My Keys: clean your Mac keyboard without typing gibberish</title>
+<meta name="description" content="A tiny free Mac app. Press a shortcut, the keyboard goes dead, wipe it down, press it again.">
+<meta property="og:title" content="Clean My Keys: clean your Mac keyboard without typing gibberish">
+<meta property="og:description" content="A tiny free Mac app. Open this on your Mac to download it.">
+<meta property="og:image" content="https://whyg420.github.io/clean-my-keyboard/og.png">
+<meta property="og:url" content="https://whyg420.github.io/clean-my-keyboard/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8F2E9">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%233152A4'/><path d='M34 46V36a16 16 0 0 1 32 0v10' fill='none' stroke='%23fff' stroke-width='8'/><rect x='26' y='46' width='48' height='34' rx='8' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<script>
+// Phones and tablets can't install a Mac app, so they get "send this to my Mac" instead of a download.
+// iPads report themselves as Macs, hence the touch check.
+if (/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
+  document.documentElement.className = 'phone';
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light;background:#F8F2E9}
+body{font:17px/1.5 Inter,system-ui,sans-serif;color:#000;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:24px 22px}
+main{width:100%;max-width:1040px;margin:auto;display:grid;gap:48px}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;color:#3152A4;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(31px,8.6vw,50px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:700;margin-bottom:16px}
+.lead{margin-top:14px;max-width:34em}
+.keys{display:flex;gap:8px;margin:26px 0;list-style:none;padding:0}
+.keys li{flex:1;max-width:92px;height:74px;background:#fff;border:1px solid #DFB079;border-bottom-width:6px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:600;font-size:22px;line-height:1.2}
+.keys small{font-size:11.5px;font-weight:400}
+.btn{display:block;width:100%;max-width:392px;border:0;border-radius:14px;background:#3152A4;color:#fff;font:700 19px/1.2 Montserrat,system-ui,sans-serif;padding:19px 20px;text-align:center;text-decoration:none;cursor:pointer}
+.btn:hover{background:#28448a}
+:focus-visible{outline:3px solid #DFB079;outline-offset:3px}
+.under{margin-top:14px;font-size:15px}
+a,.link{color:#3152A4;font-weight:600}
+.link{background:none;border:0;padding:8px 0;font-family:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
+.row{display:flex;gap:4px 22px;flex-wrap:wrap;margin-top:8px}.row a{padding:8px 0;font-size:16px}
+ol{padding:0;list-style:none;counter-reset:s;display:grid;gap:16px}
+ol li{counter-increment:s;padding-left:44px;position:relative;font-size:16px}
+ol li:before{content:counter(s);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:#3152A4;color:#fff;font:700 15px/30px Montserrat,sans-serif;text-align:center}
+.steps{background:#fff;border:1px solid #DFB079;border-radius:20px;padding:28px}
+.tip{background:#F7E5A4;border-radius:10px;padding:11px 14px;margin-top:20px;font-size:15px}
+.phone .mac,html:not(.phone) .ph{display:none}
+@media(min-width:900px){html:not(.phone) main{grid-template-columns:1fr 1fr;align-items:center}}
+</style>
+</head>
+<body>
+<main>
+<section>
+  <h1>Clean your Mac keyboard without typing gibberish</h1>
+  <p class="lead">Clean My Keys is a tiny free Mac app. Press these four keys and the keyboard goes dead. Wipe it down, then press them again.</p>
+  <ul class="keys" aria-label="Control, Option, Command, L"><li>⌃<small>control</small></li><li>⌥<small>option</small></li><li>⌘<small>command</small></li><li>L</li></ul>
+
+  <div class="mac">
+    <a class="btn" href="https://github.com/whyg420/clean-my-keyboard/releases/latest/download/KeyLock.dmg">Download for Mac</a>
+    <p class="under">Free. Needs macOS 14 or later. Works on Apple silicon and Intel.</p>
+    <p class="under">It also unlocks if you click anywhere, or by itself after 2 minutes, so you can't get stuck.</p>
+  </div>
+
+  <div class="ph">
+    <button class="btn" id="send">Send this to my Mac</button>
+    <p class="under" id="msg" role="status">It only installs on a Mac, so send yourself the link.</p>
+    <div class="row"><button class="link" id="copy">Copy link</button><a id="mail" href="#">Email it</a><a href="guide.pdf">Guide (PDF)</a></div>
+  </div>
+</section>
+
+<section class="steps mac">
+  <h2>Install it once</h2>
+  <p class="tip" style="margin:0 0 20px">On your Mac, the app is named <b>KeyLock</b>. That is Clean My Keys.</p>
+  <ol>
+    <li>Open <b>KeyLock.dmg</b> and drag KeyLock onto Applications.</li>
+    <li>Open KeyLock from Applications. Your Mac will say it can't verify the app, because it isn't registered with Apple. Click <b>Done</b>, not Move to Trash.</li>
+    <li>Go to <b>System Settings &gt; Privacy &amp; Security</b>, scroll down to Security and click <b>Open Anyway</b>. The button shows for about an hour.</li>
+    <li>When KeyLock asks, switch on <b>Accessibility</b>. That lets it block key presses. Nothing you type is stored or sent anywhere.</li>
+  </ol>
+  <p class="tip">Don't press the power / Touch ID button while cleaning. No app can block it.</p>
+  <p class="under"><a href="guide.pdf">See the guide with pictures (PDF)</a></p>
+</section>
+</main>
+<script>
+const url = 'https://whyg420.github.io/clean-my-keyboard/', msg = document.getElementById('msg');
+document.getElementById('mail').href = 'mailto:?subject=' + encodeURIComponent('Clean My Keys for my Mac') + '&body=' + encodeURIComponent('Open this on your Mac: ' + url);
+async function copy() {
+  try { await navigator.clipboard.writeText(url); }
+  catch { // in-app browsers often block the clipboard API
+    const t = document.createElement('textarea'); t.value = url; t.readOnly = true; t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t); t.select(); t.setSelectionRange(0, url.length);
+    const ok = document.execCommand('copy'); t.remove();
+    if (!ok) { msg.textContent = 'Type this on your Mac: ' + url.slice(8, -1); return; }
+  }
+  msg.textContent = 'Link copied. Paste it somewhere you can open on your Mac.';
+}
+document.getElementById('copy').onclick = copy;
+document.getElementById('send').onclick = async () => {
+  if (!navigator.share) return copy();
+  try { await navigator.share({ title: 'Clean My Keys for Mac', url }); }
+  catch (e) { if (e.name !== 'AbortError') copy(); }
+};
+</script>
+</body>
+</html>

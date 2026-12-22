@@ -2,7 +2,7 @@
 
 A tiny free menu bar app. Press a shortcut, the keyboard goes dead, wipe it down, press the shortcut again.
 
-### [⬇ Download for Mac](https://github.com/whyg420/clean-my-keyboard/releases/latest/download/KeyLock.dmg)
+### [⬇ Download for Mac](https://github.com/whyg420/clean-my-keyboard/releases/latest/download/Clean-My-Keys.dmg)
 
 **On your phone?** This is a Mac app. [Send the link to your Mac](https://whyg420.github.io/clean-my-keyboard/) and open it there.
 
@@ -10,12 +10,10 @@ Needs macOS 14 (Sonoma) or later. Works on Apple silicon and Intel Macs.
 
 ## Install
 
-On your Mac, the download and the app are named **KeyLock**. That is Clean My Keys.
-
-1. Open the downloaded `KeyLock.dmg` and drag **KeyLock** onto **Applications**.
-2. Open KeyLock from Applications. macOS will say it can't verify the app, because it isn't registered with Apple. Click **Done**.
-3. Open **System Settings > Privacy & Security**, scroll down to **Security**, and click **Open Anyway** next to KeyLock. Confirm with your password. (The button only shows for about an hour after step 2.)
-4. KeyLock asks for **Accessibility** permission. Switch it on. This is what lets it block key presses. Nothing you type is stored or sent anywhere.
+1. Open the downloaded `Clean-My-Keys.dmg` and drag **Clean My Keys** onto **Applications**.
+2. Open Clean My Keys from Applications. macOS will say it can't verify the app, because it isn't registered with Apple. Click **Done**.
+3. Open **System Settings > Privacy & Security**, scroll down to **Security**, and click **Open Anyway** next to Clean My Keys. Confirm with your password. (The button only shows for about an hour after step 2.)
+4. Clean My Keys asks for **Accessibility** permission. Switch it on. This is what lets it block key presses. Nothing you type is stored or sent anywhere.
 
 You only do this once. There is also a [guide with pictures (PDF)](https://whyg420.github.io/clean-my-keyboard/guide.pdf).
 
@@ -28,4 +26,4 @@ You only do this once. There is also a [guide with pictures (PDF)](https://whyg4
 
 ## Remove
 
-Click the lock icon in the menu bar, choose **Quit KeyLock**, then drag KeyLock from Applications to the Trash.
+Click the lock icon in the menu bar, choose **Quit Clean My Keys**, then drag Clean My Keys from Applications to the Trash.
